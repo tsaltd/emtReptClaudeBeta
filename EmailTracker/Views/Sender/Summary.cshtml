@@ -186,7 +186,7 @@ else
         $.ajax({
             url: '/Message/TogglePriority', method: 'POST',
             contentType: 'application/json',
-            headers: { 'RequestVerificationToken': token },
+            headers: { 'X-CSRF-TOKEN': token },
             data: JSON.stringify(gmailId),
             success: function (res) {
                 $btn.toggleClass('starred', res.isPriority)
@@ -211,7 +211,7 @@ else
             url:         '/Sender/UpdateRating',
             method:      'POST',
             contentType: 'application/json',
-            headers:     { 'RequestVerificationToken': token },
+            headers:     { 'X-CSRF-TOKEN': token },
             data:        JSON.stringify({ senderId: parseInt(senderId), ratingId: parseInt(ratingId) }),
             success: function (res) {
                 if (res.success) {

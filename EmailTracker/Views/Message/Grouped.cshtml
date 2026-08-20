@@ -515,59 +515,56 @@
 </div>
 
 <!-- Pagination -->
-@if (Model.TotalPages > 1)
-{
-    <div class="grp-pager">
-        <div>
-            @if (Model.HasPrev)
-            {
-                <a class="btn btn-outline-secondary btn-sm" style="border-radius:0"
-                   href="@PageUrl(Model.Page - 1)">‹ Prev 10</a>
-            }
-            else
-            {
-                <button class="btn btn-outline-secondary btn-sm" style="border-radius:0" disabled>‹ Prev 10</button>
-            }
-        </div>
-
-        <nav>
-            <ul class="pagination pagination-sm mb-0">
-                @{
-                    int pStart = Math.Max(1, Model.Page - 4);
-                    int pEnd   = Math.Min(Model.TotalPages, pStart + 8);
-                }
-                @if (pStart > 1)
-                {
-                    <li class="page-item"><a class="page-link" href="@PageUrl(1)">1</a></li>
-                    @if (pStart > 2) { <li class="page-item disabled"><span class="page-link">…</span></li> }
-                }
-                @for (int p = pStart; p <= pEnd; p++)
-                {
-                    <li class="page-item @(p == Model.Page ? "active" : "")">
-                        <a class="page-link" href="@PageUrl(p)">@p</a>
-                    </li>
-                }
-                @if (pEnd < Model.TotalPages)
-                {
-                    @if (pEnd < Model.TotalPages - 1) { <li class="page-item disabled"><span class="page-link">…</span></li> }
-                    <li class="page-item"><a class="page-link" href="@PageUrl(Model.TotalPages)">@Model.TotalPages</a></li>
-                }
-            </ul>
-        </nav>
-
-        <div>
-            @if (Model.HasNext)
-            {
-                <a class="btn btn-outline-secondary btn-sm" style="border-radius:0"
-                   href="@PageUrl(Model.Page + 1)">Next 10 ›</a>
-            }
-            else
-            {
-                <button class="btn btn-outline-secondary btn-sm" style="border-radius:0" disabled>Next 10 ›</button>
-            }
-        </div>
+<div class="grp-pager">
+    <div>
+        @if (Model.HasPrev)
+        {
+            <a class="btn btn-outline-secondary btn-sm" style="border-radius:0"
+               href="@PageUrl(Model.Page - 1)">‹ Prev @Model.PageSize</a>
+        }
+        else
+        {
+            <button class="btn btn-outline-secondary btn-sm" style="border-radius:0" disabled>‹ Prev @Model.PageSize</button>
+        }
     </div>
-}
+
+    <nav>
+        <ul class="pagination pagination-sm mb-0">
+            @{
+                int pStart = Math.Max(1, Model.Page - 4);
+                int pEnd   = Math.Min(Model.TotalPages, pStart + 8);
+            }
+            @if (pStart > 1)
+            {
+                <li class="page-item"><a class="page-link" href="@PageUrl(1)">1</a></li>
+                @if (pStart > 2) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+            }
+            @for (int p = pStart; p <= pEnd; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link" href="@PageUrl(p)">@p</a>
+                </li>
+            }
+            @if (pEnd < Model.TotalPages)
+            {
+                @if (pEnd < Model.TotalPages - 1) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+                <li class="page-item"><a class="page-link" href="@PageUrl(Model.TotalPages)">@Model.TotalPages</a></li>
+            }
+        </ul>
+    </nav>
+
+    <div>
+        @if (Model.HasNext)
+        {
+            <a class="btn btn-outline-secondary btn-sm" style="border-radius:0"
+               href="@PageUrl(Model.Page + 1)">Next @Model.PageSize ›</a>
+        }
+        else
+        {
+            <button class="btn btn-outline-secondary btn-sm" style="border-radius:0" disabled>Next @Model.PageSize ›</button>
+        }
+    </div>
+</div>
 
 @section Scripts {
 <script>

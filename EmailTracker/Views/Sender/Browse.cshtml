@@ -151,7 +151,7 @@
             url:         '/Sender/UpdateRating',
             method:      'POST',
             contentType: 'application/json',
-            headers:     { 'RequestVerificationToken': token },
+            headers:     { 'X-CSRF-TOKEN': token },
             data:        JSON.stringify({ senderId: senderId, ratingId: ratingId }),
             success: function (res) {
                 if (res.success) {

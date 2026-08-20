@@ -380,6 +380,7 @@
                 title="Show priority messages only">★ Priority</button>
         <button type="submit" class="btn btn-primary sort-btn me-1">Apply</button>
         <a href="/Message/CeaReports" class="btn btn-outline-secondary" id="btn-clear">Clear</a>
+        <a href="/Message/PriorityReport" class="btn btn-outline-secondary btn-print ms-2" title="All priority messages">Priority PDF Report</a>
         <button type="button" class="btn btn-outline-secondary btn-print ms-2" onclick="window.print()" title="Print report">
             <i class="fas fa-print"></i> Print
         </button>
@@ -653,7 +654,7 @@ document.querySelector('form.grp-bar').addEventListener('submit', function () {
         const ratingId = parseInt(dot.dataset.ratingId);
         fetch('/Sender/UpdateRating', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'RequestVerificationToken': token },
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
             body: JSON.stringify({ senderId, ratingId })
         })
         .then(r => r.json())

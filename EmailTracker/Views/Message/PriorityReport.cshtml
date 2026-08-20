@@ -1,0 +1,137 @@
+@model PriorityReportViewModel
+@{ ViewData["Title"] = "Priority Message Report"; }
+
+@section Styles {
+<style>
+    .priority-report-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: .75rem;
+    }
+    .priority-report-toolbar h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #212529;
+    }
+    .priority-report-meta {
+        color: #495057;
+        font-size: .82rem;
+    }
+    .priority-report-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid #ced4da;
+        table-layout: fixed;
+    }
+    .priority-report-table th {
+        background: #1e2533;
+        color: #fff;
+        padding: .5rem .7rem;
+        font-size: .75rem;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        white-space: nowrap;
+    }
+    .priority-report-table td {
+        padding: .45rem .7rem;
+        border-bottom: 1px solid #e9ecef;
+        color: #212529;
+        font-size: .84rem;
+        vertical-align: top;
+    }
+    .priority-report-table tbody tr:nth-child(even) { background: #f8f9fa; }
+    .priority-report-table .sender { font-weight: 600; width: 22%; overflow-wrap: anywhere; }
+    .priority-report-table .date { white-space: nowrap; }
+    .priority-report-table .subject { font-weight: 600; overflow-wrap: anywhere; }
+    .priority-report-table .snippet { color: #495057; overflow-wrap: anywhere; }
+    .priority-report-table .sender a { color: inherit; text-decoration: none; }
+    .priority-report-table .sender a:hover { text-decoration: underline; }
+    .priority-report-table th:nth-child(1), .priority-report-table td:nth-child(1) { width: 22%; }
+    .priority-report-table th:nth-child(2), .priority-report-table td:nth-child(2) { width: 7%; }
+    .priority-report-table th:nth-child(3), .priority-report-table td:nth-child(3) { width: 35%; }
+    .priority-report-table th:nth-child(4), .priority-report-table td:nth-child(4) { width: 36%; }
+    .priority-report-table .empty {
+        padding: 2rem;
+        text-align: center;
+        color: #495057;
+    }
+    .priority-report-print {
+        border-radius: 0;
+        font-size: .8rem;
+    }
+
+    @@media print {
+        .priority-report-toolbar { margin-bottom: .2in; }
+        .priority-report-print { display: none !important; }
+            @@page { size: landscape; margin: .35in; }
+            .priority-report-table { border: none; font-size: 10pt; }
+        .priority-report-table th {
+            background: #1e2533 !important;
+            color: #fff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+            .priority-report-table td { padding: 4pt 5pt; font-size: 10pt; }
+        .priority-report-table tbody tr { break-inside: avoid; }
+        .priority-report-table .sender,
+        .priority-report-table .date,
+        .priority-report-table .gmail-link { white-space: normal; overflow-wrap: anywhere; }
+        .priority-report-table .subject,
+        .priority-report-table .snippet { min-width: 0; max-width: none; overflow-wrap: anywhere; }
+    }
+</style>
+}
+
+<div class="priority-report-toolbar">
+    <div>
+        <h2>Priority Message Report</h2>
+        <div class="priority-report-meta">@Model.TotalCount priority messages · sorted by sender, date, then subject</div>
+    </div>
+    <button type="button" class="btn btn-outline-secondary priority-report-print" onclick="window.print()">
+        <i class="fas fa-print"></i> Save as PDF
+    </button>
+</div>
+
+<table class="priority-report-table">
+    <thead>
+        <tr>
+            <th>Sender</th>
+            <th>Date</th>
+            <th>Subject</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Messages.Count == 0)
+        {
+            <tr><td colspan="4" class="empty">No priority messages found.</td></tr>
+        }
+        else
+        {
+            foreach (var message in Model.Messages)
+            {
+                <tr>
+                    <td class="sender">
+                        @if (!string.IsNullOrWhiteSpace(message.ThreadId))
+                        {
+                            <a href="https://mail.google.com/mail/u/0/#all/@Uri.EscapeDataString(message.ThreadId)"
+                               target="_blank" rel="noopener noreferrer">@message.EmailAddress</a>
+                        }
+                        else
+                        {
+                            @message.EmailAddress
+                        }
+                    </td>
+                    <td class="date">@message.DisplayDate</td>
+                    <td class="subject">@(string.IsNullOrWhiteSpace(message.Subject) ? "(no subject)" : message.Subject)</td>
+                    <td class="snippet">@message.Snippet</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

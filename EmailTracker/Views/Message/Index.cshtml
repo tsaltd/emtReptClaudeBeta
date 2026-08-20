@@ -42,7 +42,7 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: .6px;
-        color: #555;
+        color: #212529;
         border-bottom: 2px solid #dee2e6;
         white-space: nowrap;
     }
@@ -57,7 +57,8 @@
     }
     .msg-cea-pill {
         display: inline-block;
-        min-width: 320px;
+        width: auto;
+        max-width: 100%;
         padding: .4rem 1.75rem;
         border-radius: 999px;
         text-align: center;
@@ -89,7 +90,7 @@
         padding: .3rem 1rem .3rem 1.25rem;
         border-bottom: 1px solid #e9ecef;
         font-size: 1rem;
-        color: #495057;
+        color: #555;
         font-style: italic;
         text-decoration: underline;
         border-left: 3px solid #dee2e6;
@@ -155,7 +156,7 @@
     <div class="card-body py-2">
         <div class="d-flex align-items-center gap-2">
             <label class="form-label small fw-semibold mb-0" style="white-space:nowrap">Search</label>
-            <input id="f-search" type="text" class="form-control form-control-sm" style="max-width:280px"
+            <input id="f-search" type="text" class="form-control form-control-sm" style="min-width:250px;flex:1"
                    placeholder="Subject, sender, snippet…" value="@Model.SearchTerm" />
         </div>
     </div>
@@ -195,7 +196,7 @@
         $.ajax({
             url: '/Message/TogglePriority', method: 'POST',
             contentType: 'application/json',
-            headers: { 'RequestVerificationToken': token },
+            headers: { 'X-CSRF-TOKEN': token },
             data: JSON.stringify(gmailId),
             success: function (res) {
                 $btn.toggleClass('starred', res.isPriority)

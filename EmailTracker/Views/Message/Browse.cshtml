@@ -482,7 +482,7 @@
             url:         '/Sender/UpdateRating',
             method:      'POST',
             contentType: 'application/json',
-            headers:     { 'RequestVerificationToken': antiforgery },
+            headers:     { 'X-CSRF-TOKEN': antiforgery },
             data:        JSON.stringify({ senderId: senderId, ratingId: ratingId }),
             success: function(res) {
                 if (res.success) {

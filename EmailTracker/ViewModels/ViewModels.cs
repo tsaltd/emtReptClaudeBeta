@@ -1,3 +1,5 @@
+using EmailTracker.Utilities;
+
 namespace EmailTracker.ViewModels;
 
 // ════════════════════════════════════════════════════════════════
@@ -95,7 +97,10 @@ public class MessageRowViewModel
     public bool    IsPriority     { get; set; }
 
     public string DisplayDate =>
-        DateTime.TryParse(InternalDate, out var dt) ? dt.ToString("MMM d, yyyy h:mm tt") : (InternalDate ?? "—");
+        DateValueHelper.NormalizeInternalDate(InternalDate) is string normalized
+            && DateTimeOffset.TryParse(normalized, out var dt)
+            ? dt.ToString("dd/MM")
+            : (InternalDate ?? "—");
 }
 
 public class MessageSearchViewModel
@@ -324,6 +329,12 @@ public class MessageGroupedViewModel
     public IEnumerable<CeaGroupViewModel>     CeaGroups        { get; set; } = [];
     public IEnumerable<RatingOptionViewModel> AvailableRatings { get; set; } = [];
     public List<RatingCountItem> RatingCounts { get; set; } = [];
+}
+
+public class PriorityReportViewModel
+{
+    public List<MessageRowViewModel> Messages { get; set; } = [];
+    public int TotalCount => Messages.Count;
 }
 
 // ════════════════════════════════════════════════════════════════

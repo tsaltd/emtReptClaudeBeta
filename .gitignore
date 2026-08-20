@@ -4,7 +4,6 @@
 # ================================================================
 
 # ── DATABASE — NEVER COMMIT ─────────────────────────────────────
-# Contains real Gmail data — must stay local only
 *.db
 *.db-shm
 *.db-wal
@@ -53,5 +52,6 @@ objbuildcheck/
 .mcp.json
 .vscode/
 .claude/worktrees/
+EmailTracker/.claude/worktrees/
 git.txt
 emer.json

@@ -28,6 +28,9 @@ public interface IMessageService
     /// <summary>Fetch messages by a set of gmail message IDs (for priority filter).</summary>
     Task<IEnumerable<MessageRowViewModel>> GetByGmailIdsAsync(IEnumerable<string> gmailIds);
 
+    /// <summary>Fetch every priority message in deterministic report order.</summary>
+    Task<PriorityReportViewModel> GetPriorityReportAsync();
+
     /// <summary>
     /// Centralized grouped view builder. Applies FilterParameters consistently via the
     /// repository query layer — no in-memory re-filtering. Both CEA Groups and CEA Reports
@@ -259,8 +262,22 @@ public class MessageService : IMessageService
             InternalDate   = m.InternalDate,
             FromRaw        = m.FromRaw,
             GmailMessageId = m.GmailMessageId,
+            ThreadId       = m.ThreadId,
             IsPriority     = true
         });
+    }
+
+    public async Task<PriorityReportViewModel> GetPriorityReportAsync()
+    {
+        var priorityIds = await _priorityService.GetAllIdsAsync();
+        var messages = (await GetByGmailIdsAsync(priorityIds))
+            .OrderBy(m => m.EmailAddress.ToLowerInvariant(), StringComparer.Ordinal)
+            .ThenByDescending(m => m.InternalDate)
+            .ThenBy(m => (m.Subject ?? string.Empty).ToLowerInvariant(), StringComparer.Ordinal)
+            .ThenBy(m => m.MessageId)
+            .ToList();
+
+        return new PriorityReportViewModel { Messages = messages };
     }
 
     public async Task<MessageGroupedViewModel> GetGroupedAsync(

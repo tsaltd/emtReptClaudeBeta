@@ -243,6 +243,13 @@ public class MessageController : Controller
         return View(vm);
     }
 
+    // GET /Message/PriorityReport — complete priority-message export
+    public async Task<IActionResult> PriorityReport()
+    {
+        var vm = await _messageService.GetPriorityReportAsync();
+        return View(vm);
+    }
+
     private static HashSet<int> ParseSenderIds(string? senderIds)
     {
         if (string.IsNullOrWhiteSpace(senderIds))

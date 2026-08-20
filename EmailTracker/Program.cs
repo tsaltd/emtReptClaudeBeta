@@ -10,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews()
     .AddNewtonsoftJson();
 
+builder.Services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
+
 // ── SQLite via EF Core ───────────────────────────────────────────
 // Connection string is a static path configured in appsettings.json.
 // To change the database location, update "DefaultConnection" in appsettings.json.

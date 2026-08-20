@@ -511,7 +511,7 @@ document.querySelectorAll('.qr-status-btn').forEach(function (btn) {
         $.ajax({
             url: '/Sender/UpdateRating', method: 'POST',
             contentType: 'application/json',
-            headers: { 'RequestVerificationToken': token },
+            headers: { 'X-CSRF-TOKEN': token },
             data: JSON.stringify({ senderId: senderIds[0], ratingId: ratingId }),
             success: cb,
             error: function () { showToast('Network error — not saved.', false); }
@@ -522,7 +522,7 @@ document.querySelectorAll('.qr-status-btn').forEach(function (btn) {
         $.ajax({
             url: '/Sender/UpdateRatingBulk', method: 'POST',
             contentType: 'application/json',
-            headers: { 'RequestVerificationToken': token },
+            headers: { 'X-CSRF-TOKEN': token },
             data: JSON.stringify({ senderIds: senderIds, ratingId: ratingId }),
             success: cb,
             error: function () { showToast('Network error — not saved.', false); }
